@@ -1,0 +1,39 @@
+experiment:
+  name: resnet18_transfer_cifar10
+  task: transfer_learning
+
+model:
+  name: resnet18
+  num_classes: 10
+  pretrained: true    # ImageNet pretrained
+  freeze_backbone: true
+
+dataset:
+  name: cifar10
+  image_size: 32
+
+train:
+  stage1:              # feature extraction
+    epochs: 10
+    optimizer: adam
+    lr: 0.001
+
+  stage2:              # fine-tuning
+    epochs: 50
+    optimizer: sgd
+    lr: 0.01
+    momentum: 0.9
+    weight_decay: 0.0005
+
+scheduler:
+  type: cosine
+  t_max: 50
+
+augmentation:
+  random_crop: true
+  random_flip: true
+
+device:
+  use_cuda: true
+  num_workers: 4
+  seed: 42
